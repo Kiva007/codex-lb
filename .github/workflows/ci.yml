@@ -95,6 +95,7 @@ jobs:
         run: npx --yes @fission-ai/openspec@1.11.0 validate --specs
 
       - name: Strictly validate changed OpenSpec folders
+        if: github.event_name != 'workflow_dispatch'
         run: python3 .github/scripts/validate_changed_openspec.py
 
   frontend-lint:

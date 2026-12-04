@@ -86,6 +86,8 @@ def test_workflow_dispatch_runs_full_suite_and_fork_skips_upstream_contributors(
     assert "workflow_dispatch:" in trigger_block
     assert '"workflow_dispatch"' in changes_job
     assert "if: github.repository == 'Soju06/codex-lb'" in contributors_job
+    openspec_job = _job_block(workflow, "openspec")
+    assert "if: github.event_name != 'workflow_dispatch'" in openspec_job
 
 
 def test_openspec_validation_is_required_for_spec_only_changes() -> None:
