@@ -77,6 +77,17 @@ def test_dashboard_browser_smoke_covers_both_contract_sides_and_is_required() ->
     assert "- dashboard-browser-smoke" in required_job
 
 
+def test_workflow_dispatch_runs_full_suite_and_fork_skips_upstream_contributors() -> None:
+    workflow = _ci_workflow_text()
+    trigger_block = workflow.split("concurrency:", maxsplit=1)[0]
+    changes_job = _job_block(workflow, "changes")
+    contributors_job = _job_block(workflow, "contributors")
+
+    assert "workflow_dispatch:" in trigger_block
+    assert '"workflow_dispatch"' in changes_job
+    assert "if: github.repository == 'Soju06/codex-lb'" in contributors_job
+
+
 def test_openspec_validation_is_required_for_spec_only_changes() -> None:
     workflow = _ci_workflow_text()
     trigger_block = workflow.split("concurrency:", maxsplit=1)[0]
